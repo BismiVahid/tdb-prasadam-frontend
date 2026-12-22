@@ -1,19 +1,26 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { Order } from '../api'
 import { useCart } from '../cart/CartContext'
+import { useCartView } from '../cart/CartViewContext'
 import { CartPanel } from '../components/CartPanel'
 import { ErrorMessage, LoadingMessage } from '../components/Feedback'
 import { ItemsList } from '../components/ItemsList'
 import { OrderConfirmation } from '../components/OrderConfirmation'
-import { inputClass, labelClass } from '../components/ui'
+import { inputClass, labelClass, secondaryButton } from '../components/ui'
 import { useTemples } from '../hooks/queries'
-import { formatINR } from '../lib/format'
 
 export function OrderPage() {
   const temples = useTemples()
-  const { templeId, selectTemple, lines, count, total } = useCart()
+  const { templeId, selectTemple, lines } = useCart()
+  const { isDesktop, isOverlay, closeCart } = useCartView()
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null)
   const templeSelectId = useId()
+
+  // When the cart opens full screen, start with focus inside it.
+  useEffect(() => {
+    if (isOverlay) closeButtonRef.current?.focus()
+  }, [isOverlay])
 
   function handleTempleChange(nextId: string) {
     if (!nextId || nextId === templeId) return
@@ -42,7 +49,7 @@ export function OrderPage() {
       )}
 
       {temples.data && (
-        <div className="mb-6 max-w-md">
+        <div inert={isOverlay} className="mb-6 max-w-md">
           <label htmlFor={templeSelectId} className={labelClass}>
             Temple
           </label>
@@ -68,24 +75,25 @@ export function OrderPage() {
 
       {activeTempleId && (
         <>
-          {count > 0 && !placedOrder && (
-            <a
-              href="#cart"
-              className="mb-4 block rounded-md bg-slate-900 p-3 text-center font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 lg:hidden"
-            >
-              Go to cart: {count} {count === 1 ? 'item' : 'items'}, {formatINR(total)}
-            </a>
-          )}
-
           <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
-            <section aria-labelledby="items-heading" className="min-w-0">
+            <section inert={isOverlay} aria-labelledby="items-heading" className="min-w-0">
               <h2 id="items-heading" className="mb-3 text-xl font-bold text-slate-900">
                 Prasadam items
               </h2>
               <ItemsList key={activeTempleId} templeId={activeTempleId} />
             </section>
 
-            <div className="min-w-0">
+            <div
+              {...(isOverlay && { role: 'dialog', 'aria-modal': true, 'aria-labelledby': 'cart-heading' })}
+              className={isOverlay ? 'fixed inset-0 z-40 overflow-y-auto bg-orange-50 p-4' : isDesktop ? 'min-w-0' : 'hidden'}
+            >
+              {isOverlay && (
+                <div className="mb-3 flex justify-end">
+                  <button type="button" ref={closeButtonRef} onClick={closeCart} className={secondaryButton}>
+                    Close cart
+                  </button>
+                </div>
+              )}
               {placedOrder ? (
                 <OrderConfirmation order={placedOrder} onDone={() => setPlacedOrder(null)} />
               ) : (

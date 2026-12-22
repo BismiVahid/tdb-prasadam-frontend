@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#431407"/>
+      <stop offset="0.4" stop-color="#9a3412"/>
+      <stop offset="0.75" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#fde68a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffbeb"/>
+      <stop offset="0.35" stop-color="#fde68a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="lamp" viewBox="-12 -26 24 34">
+      <path d="M0-24 C6-16 6-8 0-4 C-6-8 -6-16 0-24Z" fill="#fde047"/>
+      <path d="M-12 0 Q0 12 12 0 Z" fill="#7c2d12"/>
+      <rect x="-12" y="-2" width="24" height="3" fill="#b45309"/>
+    </symbol>
+    <g id="palm">
+      <path d="M0 480 Q18 380 -8 270" fill="none" stroke="#2a0e05" stroke-width="11" stroke-linecap="round"/>
+      <g fill="none" stroke="#2a0e05" stroke-width="5" stroke-linecap="round">
+        <path d="M-8 270 Q-70 238 -120 282"/>
+        <path d="M-8 270 Q-60 214 -112 226"/>
+        <path d="M-8 270 Q-22 204 -64 184"/>
+        <path d="M-8 270 Q30 206 78 196"/>
+        <path d="M-8 270 Q54 226 104 262"/>
+        <path d="M-8 270 Q40 258 92 300"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1600" height="480" fill="url(#sky)"/>
+  <circle cx="800" cy="300" r="260" fill="url(#sun)"/>
+
+  <!-- distant hills -->
+  <path d="M0 400 Q200 320 420 380 T820 370 T1240 380 T1600 340 V480 H0Z" fill="#7c2d12" opacity="0.55"/>
+  <path d="M0 430 Q300 380 560 425 T1100 420 T1600 410 V480 H0Z" fill="#3b1308" opacity="0.8"/>
+
+  <!-- palms -->
+  <use href="#palm" x="170"/>
+  <use href="#palm" transform="translate(1430 0) scale(-1 1)"/>
+  <use href="#palm" transform="translate(360 40) scale(0.7)" opacity="0.8"/>
+  <use href="#palm" transform="translate(1240 40) scale(-0.7 0.7)" opacity="0.8"/>
+
+  <!-- temple -->
+  <g fill="#2a0e05">
+    <rect x="540" y="400" width="520" height="80"/>
+    <rect x="570" y="385" width="460" height="18"/>
+    <rect x="620" y="300" width="360" height="86"/>
+    <polygon points="575,302 1025,302 945,240 655,240"/>
+    <rect x="700" y="190" width="200" height="52"/>
+    <polygon points="668,192 932,192 852,130 748,130"/>
+    <polygon points="742,132 858,132 820,82 780,82"/>
+    <rect x="797" y="52" width="6" height="32"/>
+  </g>
+  <circle cx="800" cy="48" r="8" fill="#fbbf24"/>
+  <g stroke="#fbbf24" stroke-width="2.5" fill="none" opacity="0.9">
+    <path d="M575 302 H1025 M655 240 H945 M668 192 H932 M748 130 H852"/>
+  </g>
+  <rect x="770" y="322" width="60" height="64" rx="30" fill="#fbbf24"/>
+  <rect x="650" y="328" width="22" height="58" fill="#9a3412"/>
+  <rect x="928" y="328" width="22" height="58" fill="#9a3412"/>
+  <rect x="722" y="206" width="26" height="36" rx="13" fill="#f59e0b"/>
+  <rect x="852" y="206" width="26" height="36" rx="13" fill="#f59e0b"/>
+
+  <!-- ground and lamps -->
+  <rect y="460" width="1600" height="20" fill="#2a0e05"/>
+  <g>
+    <use href="#lamp" x="470" y="428" width="28" height="40"/>
+    <use href="#lamp" x="530" y="428" width="28" height="40"/>
+    <use href="#lamp" x="1042" y="428" width="28" height="40"/>
+    <use href="#lamp" x="1102" y="428" width="28" height="40"/>
+    <use href="#lamp" x="410" y="432" width="24" height="34"/>
+    <use href="#lamp" x="1166" y="432" width="24" height="34"/>
+  </g>
+</svg>

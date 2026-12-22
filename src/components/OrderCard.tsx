@@ -29,7 +29,7 @@ export function OrderCard({ order }: { order: Order }) {
   return (
     <li className="rounded-xl border border-orange-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-bold text-slate-900">{order.orderNumber}</h3>
+        <h2 className="font-bold text-slate-900">{order.orderNumber}</h2>
         <span
           className={`rounded-full px-3 py-1 text-sm font-semibold ${
             cancelled ? 'bg-red-100 text-red-900' : 'bg-green-100 text-green-900'

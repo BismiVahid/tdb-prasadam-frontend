@@ -10,7 +10,7 @@ export function CartPanel({ templeId, onPlaced }: { templeId: string; onPlaced: 
 
   return (
     <section id="cart" aria-labelledby="cart-heading" className="rounded-xl border border-orange-200 bg-orange-50 p-4 shadow-sm lg:sticky lg:top-4">
-      <h2 id="cart-heading" className="mb-3 text-xl font-bold text-slate-900">
+      <h2 id="cart-heading" tabIndex={-1} className="mb-3 text-xl font-bold text-slate-900 outline-none">
         Your cart
       </h2>
 

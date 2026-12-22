@@ -1,6 +1,16 @@
 @import 'tailwindcss';
 
 html {
-  background: #fff7ed; /* orange-50 */
+  background: #fff7ed url('/pattern.svg'); /* soft temple pattern, panels on top are near-white */
   color: #0f172a; /* slate-900 */
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+/* The skip-link target is focused by the browser; no ring needed on it. */
+main:focus {
+  outline: none;
 }
