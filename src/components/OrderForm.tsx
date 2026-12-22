@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { ApiError, createOrder, type Order } from '../api'
 import { useCart } from '../cart/CartContext'
 import { useCounters } from '../hooks/queries'
@@ -28,7 +28,12 @@ interface OrderFormProps {
 export function OrderForm({ templeId, onPlaced }: OrderFormProps) {
   const { lines, clear } = useCart()
   const counters = useCounters(templeId)
-  const placeOrder = useMutation({ mutationFn: createOrder })
+  const queryClient = useQueryClient()
+  const placeOrder = useMutation({
+    mutationFn: createOrder,
+    // The Orders page must show the new order, not a cached list.
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['orders'] }),
+  })
 
   const [values, setValues] = useState<OrderFormValues>(initialValues)
   const [errors, setErrors] = useState<OrderFormErrors>({})

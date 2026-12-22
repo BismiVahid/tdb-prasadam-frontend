@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import type { Order } from '../api'
+import { useStaffAuth } from '../auth/StaffAuthContext'
 import { formatDate, formatINR } from '../lib/format'
-import { primaryButton } from './ui'
+import { primaryButton, secondaryButton } from './ui'
 
 export function OrderConfirmation({ order, onDone }: { order: Order; onDone: () => void }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const { isStaff } = useStaffAuth()
 
   // Move focus to the confirmation so keyboard and screen reader users land on it.
   useEffect(() => headingRef.current?.focus(), [])
@@ -39,9 +42,16 @@ export function OrderConfirmation({ order, onDone }: { order: Order; onDone: () 
         ))}
       </ul>
 
-      <button type="button" onClick={onDone} className={`${primaryButton} mt-4`}>
-        Order more prasadam
-      </button>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button type="button" onClick={onDone} className={primaryButton}>
+          Order more prasadam
+        </button>
+        {isStaff && (
+          <Link to={`/orders?phone=${order.phone}`} className={secondaryButton}>
+            View in Orders
+          </Link>
+        )}
+      </div>
     </section>
   )
 }
