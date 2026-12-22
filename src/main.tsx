@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { StaffAuthProvider } from './auth/StaffAuthProvider'
 import { CartProvider } from './cart/CartProvider'
+import { CartViewProvider } from './cart/CartViewProvider'
 import { createQueryClient } from './lib/queryClient'
 import './index.css'
 
@@ -16,7 +17,9 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <StaffAuthProvider>
           <CartProvider>
-            <App />
+            <CartViewProvider>
+              <App />
+            </CartViewProvider>
           </CartProvider>
         </StaffAuthProvider>
       </BrowserRouter>
