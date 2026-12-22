@@ -1,13 +1,27 @@
-import { useId, useState } from 'react'
+import { useId } from 'react'
+import { useCart } from '../cart/CartContext'
+import { CartPanel } from '../components/CartPanel'
 import { ErrorMessage, LoadingMessage } from '../components/Feedback'
 import { ItemsList } from '../components/ItemsList'
 import { inputClass, labelClass } from '../components/ui'
 import { useTemples } from '../hooks/queries'
+import { formatINR } from '../lib/format'
 
 export function OrderPage() {
   const temples = useTemples()
-  const [templeId, setTempleId] = useState('')
+  const { templeId, selectTemple, lines, count, total } = useCart()
   const templeSelectId = useId()
+
+  function handleTempleChange(nextId: string) {
+    if (!nextId || nextId === templeId) return
+    if (lines.length > 0 && !window.confirm('Changing the temple will empty your cart. Continue?')) {
+      return
+    }
+    selectTemple(nextId)
+  }
+
+  // Ignore a saved temple that no longer exists.
+  const activeTempleId = templeId && temples.data?.some((t) => t.id === templeId) ? templeId : null
 
   return (
     <div>
@@ -29,8 +43,8 @@ export function OrderPage() {
           </label>
           <select
             id={templeSelectId}
-            value={templeId}
-            onChange={(e) => setTempleId(e.target.value)}
+            value={activeTempleId ?? ''}
+            onChange={(e) => handleTempleChange(e.target.value)}
             className={inputClass}
           >
             <option value="">Select a temple</option>
@@ -43,15 +57,34 @@ export function OrderPage() {
         </div>
       )}
 
-      {temples.data && !templeId && <p className="text-slate-700">Select a temple to see its prasadam.</p>}
+      {temples.data && !activeTempleId && (
+        <p className="text-slate-700">Select a temple to see its prasadam.</p>
+      )}
 
-      {templeId && (
-        <section aria-labelledby="items-heading">
-          <h2 id="items-heading" className="mb-3 text-xl font-bold text-slate-900">
-            Prasadam items
-          </h2>
-          <ItemsList key={templeId} templeId={templeId} />
-        </section>
+      {activeTempleId && (
+        <>
+          {count > 0 && (
+            <a
+              href="#cart"
+              className="mb-4 block rounded-md bg-slate-900 p-3 text-center font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 lg:hidden"
+            >
+              Go to cart: {count} {count === 1 ? 'item' : 'items'}, {formatINR(total)}
+            </a>
+          )}
+
+          <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
+            <section aria-labelledby="items-heading" className="min-w-0">
+              <h2 id="items-heading" className="mb-3 text-xl font-bold text-slate-900">
+                Prasadam items
+              </h2>
+              <ItemsList key={activeTempleId} templeId={activeTempleId} />
+            </section>
+
+            <div className="min-w-0">
+              <CartPanel templeId={activeTempleId} />
+            </div>
+          </div>
+        </>
       )}
     </div>
   )
