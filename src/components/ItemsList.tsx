@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
-import { useCart } from '../cart/CartContext'
 import { useItems } from '../hooks/queries'
+import { useCart } from '../cart/CartContext'
 import { formatINR } from '../lib/format'
 import { EmptyMessage, ErrorMessage, LoadingMessage } from './Feedback'
 import { inputClass, labelClass, primaryButton } from './ui'
@@ -55,9 +55,10 @@ export function ItemsList({ templeId }: { templeId: string }) {
             return (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-orange-200 bg-white p-3 shadow-sm"
+                className="flex items-center gap-3 rounded-xl border border-orange-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
               >
-                <div className="min-w-0">
+                <img src="/prasadam.svg" alt="" width="48" height="48" className="shrink-0" />
+                <div className="min-w-0 flex-1">
                   <p className="break-words font-semibold text-slate-900">{item.name}</p>
                   <p className="text-slate-700">
                     {formatINR(item.price)}
