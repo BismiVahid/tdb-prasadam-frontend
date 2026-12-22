@@ -1,11 +1,13 @@
 import { useId, useState } from 'react'
+import { useCart } from '../cart/CartContext'
 import { useItems } from '../hooks/queries'
 import { formatINR } from '../lib/format'
 import { EmptyMessage, ErrorMessage, LoadingMessage } from './Feedback'
-import { inputClass, labelClass } from './ui'
+import { inputClass, labelClass, primaryButton } from './ui'
 
 export function ItemsList({ templeId }: { templeId: string }) {
   const { data, isPending, isError, isFetching, refetch } = useItems(templeId)
+  const { addItem, lines } = useCart()
   const [search, setSearch] = useState('')
   const searchId = useId()
 
@@ -48,15 +50,31 @@ export function ItemsList({ templeId }: { templeId: string }) {
 
       {visible.length > 0 && (
         <ul className="grid gap-3">
-          {visible.map((item) => (
-            <li
-              key={item.id}
-              className="flex items-center justify-between gap-3 rounded-xl border border-orange-200 bg-white p-3 shadow-sm"
-            >
-              <p className="min-w-0 break-words font-semibold text-slate-900">{item.name}</p>
-              <p className="shrink-0 font-semibold text-slate-900">{formatINR(item.price)}</p>
-            </li>
-          ))}
+          {visible.map((item) => {
+            const inCart = lines.find((l) => l.itemId === item.id)?.quantity ?? 0
+            return (
+              <li
+                key={item.id}
+                className="flex items-center justify-between gap-3 rounded-xl border border-orange-200 bg-white p-3 shadow-sm"
+              >
+                <div className="min-w-0">
+                  <p className="break-words font-semibold text-slate-900">{item.name}</p>
+                  <p className="text-slate-700">
+                    {formatINR(item.price)}
+                    {inCart > 0 && <span className="ml-2 text-sm">· {inCart} in cart</span>}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => addItem(item)}
+                  aria-label={`Add ${item.name} to cart`}
+                  className={`${primaryButton} shrink-0`}
+                >
+                  Add
+                </button>
+              </li>
+            )
+          })}
         </ul>
       )}
     </div>
