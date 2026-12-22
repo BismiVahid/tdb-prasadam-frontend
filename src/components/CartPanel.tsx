@@ -1,10 +1,11 @@
+import type { Order } from '../api'
 import { useCart } from '../cart/CartContext'
 import { lineTotal, MAX_QUANTITY } from '../cart/cartReducer'
 import { formatINR } from '../lib/format'
 import { OrderForm } from './OrderForm'
 import { secondaryButton } from './ui'
 
-export function CartPanel({ templeId }: { templeId: string }) {
+export function CartPanel({ templeId, onPlaced }: { templeId: string; onPlaced: (order: Order) => void }) {
   const { lines, total, setQuantity, removeItem } = useCart()
 
   return (
@@ -67,7 +68,7 @@ export function CartPanel({ templeId }: { templeId: string }) {
             <span>{formatINR(total)}</span>
           </p>
 
-          <OrderForm templeId={templeId} />
+          <OrderForm templeId={templeId} onPlaced={onPlaced} />
         </>
       )}
     </section>

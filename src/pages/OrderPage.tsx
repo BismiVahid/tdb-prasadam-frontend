@@ -1,8 +1,10 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
+import type { Order } from '../api'
 import { useCart } from '../cart/CartContext'
 import { CartPanel } from '../components/CartPanel'
 import { ErrorMessage, LoadingMessage } from '../components/Feedback'
 import { ItemsList } from '../components/ItemsList'
+import { OrderConfirmation } from '../components/OrderConfirmation'
 import { inputClass, labelClass } from '../components/ui'
 import { useTemples } from '../hooks/queries'
 import { formatINR } from '../lib/format'
@@ -10,6 +12,7 @@ import { formatINR } from '../lib/format'
 export function OrderPage() {
   const temples = useTemples()
   const { templeId, selectTemple, lines, count, total } = useCart()
+  const [placedOrder, setPlacedOrder] = useState<Order | null>(null)
   const templeSelectId = useId()
 
   function handleTempleChange(nextId: string) {
@@ -17,11 +20,13 @@ export function OrderPage() {
     if (lines.length > 0 && !window.confirm('Changing the temple will empty your cart. Continue?')) {
       return
     }
+    setPlacedOrder(null)
     selectTemple(nextId)
   }
 
   // Ignore a saved temple that no longer exists.
-  const activeTempleId = templeId && temples.data?.some((t) => t.id === templeId) ? templeId : null
+  const activeTempleId =
+    templeId && temples.data?.some((t) => t.id === templeId) ? templeId : null
 
   return (
     <div>
@@ -63,7 +68,7 @@ export function OrderPage() {
 
       {activeTempleId && (
         <>
-          {count > 0 && (
+          {count > 0 && !placedOrder && (
             <a
               href="#cart"
               className="mb-4 block rounded-md bg-slate-900 p-3 text-center font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 lg:hidden"
@@ -81,7 +86,11 @@ export function OrderPage() {
             </section>
 
             <div className="min-w-0">
-              <CartPanel templeId={activeTempleId} />
+              {placedOrder ? (
+                <OrderConfirmation order={placedOrder} onDone={() => setPlacedOrder(null)} />
+              ) : (
+                <CartPanel templeId={activeTempleId} onPlaced={setPlacedOrder} />
+              )}
             </div>
           </div>
         </>
