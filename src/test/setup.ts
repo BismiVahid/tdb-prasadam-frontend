@@ -11,6 +11,8 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  // Remove any matchMedia a test installed (jsdom has none by default).
+  Reflect.deleteProperty(window, 'matchMedia')
   resetMockApiConfig()
   vi.restoreAllMocks()
 })

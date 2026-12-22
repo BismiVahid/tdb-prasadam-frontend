@@ -20,3 +20,17 @@ export async function fillValidForm(user: User) {
   await pick(user, await screen.findByLabelText('Collection counter'), /Counter A/)
   fireEvent.change(screen.getByLabelText('Collection date'), { target: { value: addDaysISO(2) } })
 }
+
+/** jsdom has no matchMedia, so tests that need a phone-sized screen provide one. */
+export function useSmallScreen() {
+  window.matchMedia = ((query: string) => ({
+    matches: false, // (min-width: 1024px) does not match: a phone or tablet
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia
+}

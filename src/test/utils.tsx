@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import App from '../App'
 import { STAFF_SESSION_KEY, StaffAuthProvider } from '../auth/StaffAuthProvider'
 import { CartProvider } from '../cart/CartProvider'
+import { CartViewProvider } from '../cart/CartViewProvider'
 import { createQueryClient } from '../lib/queryClient'
 
 /**
@@ -17,7 +18,9 @@ export function renderApp(route = '/', { staff = false } = {}) {
       <MemoryRouter initialEntries={[route]}>
         <StaffAuthProvider>
           <CartProvider>
-            <App />
+            <CartViewProvider>
+              <App />
+            </CartViewProvider>
           </CartProvider>
         </StaffAuthProvider>
       </MemoryRouter>
